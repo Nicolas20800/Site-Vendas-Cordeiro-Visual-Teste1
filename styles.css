@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: gray;
+    color: #d4c5a2;
+}
+
+/* Estilo do cabeçlho */
+header {
+    position: absolute; /* remove o cabeçalho do fluxo e o sobrepõe */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10; /* Garante que o cabeçalho fique na frente do slideshow*/
+    display: flex;
+    justify-content: space-between; /* Empurra o logo para a esquerda e a navegação para a direita */
+    align-items: center; /* Alinha verticalmente os itens ao centro */
+    padding: 20px 40px;
+    box-sizing: border-box; /* Garante que o paddingnão aumente a largura total*/
+    background: transparent; /* Fundo transparente */
+}
+
+/* Estilo da Logo */
+.logo img {
+    border-radius: 10px;
+}
+
+/* Estilo navegação */
+.barra-nav  ul {
+    margin: 0;
+    padding: 0;
+    padding-right: 750px;
+    list-style: none; /* remoce os pontos da lista */
+    display: flex; /* Coloca o itens em lista */
+
+}
+
+.barra-nav li {
+    margin-left: 30px; /* Espaçamento entre os itens do menu */
+}
+
+.barra-nav a {
+    text-decoration: none;
+    color: #d4c5a2;
+    font-size: 0.9em;
+    letter-spacing: 2px; /* Espaçamento entre as letras */
+    text-transform: uppercase; /* Deixa todo o texto em letra maiúscula*/
+    transition: color 0.3s ease; /* Efeito suave na mudança de cor */
+}
+
+/* Efeito ao passar o mouse sobre o link */
+.barra-nav a:hover {
+    color: #ffffff;
+}
+
+/* Seção do cabeçalho e slide show */
+
+.container-heroi {
+    position: relative; /* Essencial para posicionar o cabeçalho dentre dele*/
+    height: 100hv; /* Ocupa a altura total da tela */
+    width: 100%;
+    overflow: hidden; /* Esconde partes da imagem que saem do container */
+}
+
+/* SlideShow automático */
+.slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 600%; /* Largura total ( 100% para cada uma das 6 imagens)*/
+    height: 100%;
+    display: flex; /* Coloca as imagens lado a lado */
+    animation: slideshow 30s infinite; /* Animação: nome, duração, repetição*/
+}
+
+.slide {
+    width: 16.66%; /* cada slide ocupa (100 / 6) da largura do container*/
+    height: 100%;
+    background-size: cover; /* Cobre todo o espaço do slide */
+    background-position: center; /* Centraliza a imagem */
+}
+
+/* Animação do SlideShow */
+@keyframes slideshow {
+    /* imagem 1 */
+    0% { left: 0; } /* Inicio mostra a primeira imagem */
+    13% { left: 0; } /* Pausa na primeira imagem */
+
+    /* imagem 2 */
+    16% { left: -100%; } /* transição para a segunda imagem */
+    29% { left: -100%; } /* Pausa na segunda imagem */
+
+    /* imagem 3 */
+    32% { left: -200%; } /* transição para a terceira imagem */
+    45% { left: -200%; } /* Pausa na terceira imagem */
+
+    /* imgem 4 */
+    48% { left: -300%; } /* pausa na quarta imagem */
+    61% { left: -300%; } /* Pausa na quata iamgem */
+
+    /* imagem 5*/
+    64% { left: -400%; } /* Transição na quinta imagem */
+    77% { left: -400%; } /* Pausa na quinta imagem*/
+
+    /* Imagem 6 */
+    80% { left: -500%; } /* transição para a sexta imagem*/
+    97% { left: -500%; } /* pausa na sexta imagem */
+
+    /* Volta para a primeira imagem */
+    100% {left: 0; }
+}
